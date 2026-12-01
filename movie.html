@@ -2,31 +2,190 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <title>인생 영화 추천</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>인생 영화 추천 TOP 7</title>
   <style>
-    body { font-family: 'Malgun Gothic', sans-serif; background: #141414; color: white; padding: 40px; max-width: 800px; margin: 0 auto; }
-    h1 { color: #F5C518; }
-    .card { background: #222; padding: 20px; margin-bottom: 20px; border-radius: 8px; border-left: 5px solid #F5C518; }
-    a { color: #aaa; text-decoration: none; font-weight: bold; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+      background: #141414;
+      color: #ffffff;
+      padding: 40px 20px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 35px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .back-btn {
+      color: #b3b3b3;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.95rem;
+      padding: 8px 16px;
+      border: 1px solid #333;
+      border-radius: 6px;
+      transition: 0.2s;
+    }
+    .back-btn:hover { color: #fff; border-color: #fff; }
+    h1 { color: #F5C518; font-size: 2.2rem; font-weight: 900; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: #1f1f1f;
+      border: 1px solid #2e2e2e;
+      border-top: 4px solid #F5C518;
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6);
+      border-color: #444;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .genre {
+      background: #2c2c2c;
+      color: #d4d4d4;
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+    .rating {
+      color: #F5C518;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+    .card h2 { font-size: 1.35rem; margin-bottom: 10px; }
+    .card p { color: #b8b8b8; font-size: 0.95rem; line-height: 1.55; margin-bottom: 20px; }
+    .rating-btn {
+      display: block;
+      text-align: center;
+      background: #2c2c2c;
+      border: 1px solid #F5C518;
+      color: #F5C518;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .rating-btn:hover {
+      background: #F5C518;
+      color: #141414;
+    }
   </style>
 </head>
 <body>
-  <a href="index.html">← 메인으로 돌아가기</a>
-  <h1>인생 영화 추천 TOP 3</h1>
-  <div class="card">
-    <h2>1. 인터스텔라</h2>
-    <p>장르: SF / 드라마</p>
-    <p>추천 이유: 몇 번을 다시 봐도 압도적인 영상미와 음악에 소름 돋는 우주 SF 명작.</p>
-  </div>
-  <div class="card">
-    <h2>2. 범죄도시 시리즈</h2>
-    <p>장르: 범죄 / 액션</p>
-    <p>추천 이유: 스트레스 확 풀리는 통쾌한 액션과 유머가 살아있는 오락 영화.</p>
-  </div>
-  <div class="card">
-    <h2>3. 어바웃 타임</h2>
-    <p>장르: 로맨스 / 드라마</p>
-    <p>추천 이유: 일상의 소중함을 다시 느끼게 해주는 따뜻하고 여운이 긴 인생 로맨스.</p>
+  <div class="container">
+    <div class="top-bar">
+      <h1>인생 영화 추천 TOP 7</h1>
+      <a href="index.html" class="back-btn">← 메인으로 돌아가기</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="meta">
+            <span class="genre">SF · 드라마</span>
+            <span class="rating">★ 9.1 / 10</span>
+          </div>
+          <h2>1. 인터스텔라</h2>
+          <p>인류의 희망을 찾아 우주로 떠난 탐사대의 여정. 압도적인 영상미와 한스 짐머의 음악이 소름 돋는 우주 SF 명작.</p>
+        </div>
+        <a href="https://www.imdb.com/title/tt0816692/" target="_blank" class="rating-btn">★ IMDb 평점 및 상세정보 보기</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="meta">
+            <span class="genre">범죄 · 액션</span>
+            <span class="rating">★ 9.3 / 10</span>
+          </div>
+          <h2>2. 범죄도시 시리즈</h2>
+          <p>마석도 형사의 통쾌한 원펀치 액션과 타격감 넘치는 유머가 살아있는 대한민국 대표 오락 액션 영화.</p>
+        </div>
+        <a href="https://search.naver.com/search.naver?query=%EC%98%81%ED%99%94+%EB%B2%94%EC%A3%84%EB%8F%84%EC%8B%9C+%ED%8F%89%EC%A0%90" target="_blank" class="rating-btn">★ 네이버 영화 평점·리뷰 보기</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="meta">
+            <span class="genre">로맨스 · 판타지</span>
+            <span class="rating">★ 9.2 / 10</span>
+          </div>
+          <h2>3. 어바웃 타임</h2>
+          <p>시간을 되돌릴 수 있는 능력을 가진 남자가 진정한 사랑과 평범한 하루의 소중함을 깨닫는 따뜻한 인생 로맨스.</p>
+        </div>
+        <a href="https://www.imdb.com/title/tt2194499/" target="_blank" class="rating-btn">★ IMDb 평점 및 상세정보 보기</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="meta">
+            <span class="genre">드라마 · 스릴러</span>
+            <span class="rating">★ 9.0 / 10</span>
+          </div>
+          <h2>4. 기생충</h2>
+          <p>전원 백수인 기택네 가족이 박 사장네에 발을 들이면서 시작되는 예측 불허의 블랙 코미디 가족 희비극.</p>
+        </div>
+        <a href="https://www.imdb.com/title/tt6751668/" target="_blank" class="rating-btn">★ IMDb 평점 및 상세정보 보기</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="meta">
+            <span class="genre">SF · 액션</span>
+            <span class="rating">★ 8.9 / 10</span>
+          </div>
+          <h2>5. 인셉션</h2>
+          <p>타인의 꿈속에 들어가 생각을 훔치고 심는 특수 보안요원들의 치밀한 설계와 결말의 여운이 남는 걸작.</p>
+        </div>
+        <a href="https://www.imdb.com/title/tt1375666/" target="_blank" class="rating-btn">★ IMDb 평점 및 상세정보 보기</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="meta">
+            <span class="genre">드라마 · 힐링</span>
+            <span class="rating">★ 9.4 / 10</span>
+          </div>
+          <h2>6. 쇼생크 탈출</h2>
+          <p>누명을 쓰고 수감된 은행 부지점장이 희망을 잃지 않고 자유를 향해 나아가는 시대를 초월한 감동 드라마.</p>
+        </div>
+        <a href="https://www.imdb.com/title/tt0111161/" target="_blank" class="rating-btn">★ IMDb 평점 및 상세정보 보기</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="meta">
+            <span class="genre">시대극 · 드라마</span>
+            <span class="rating">★ 9.5 / 10</span>
+          </div>
+          <h2>7. 서울의 봄</h2>
+          <p>1979년 12월 12일 수도 서울에서 일어난 신군부 세력의 반란을 막기 위한 일촉즉발의 9시간을 그린 웰메이드 드라마.</p>
+        </div>
+        <a href="https://search.naver.com/search.naver?query=%EC%98%81%ED%99%94+%EC%84%9C%EC%9A%B8%EC%9D%98+%EB%B4%84+%ED%8F%89%EC%A0%90" target="_blank" class="rating-btn">★ 네이버 영화 평점·리뷰 보기</a>
+      </div>
+    </div>
   </div>
 </body>
 </html>
