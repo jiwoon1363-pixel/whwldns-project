@@ -2,24 +2,148 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <title>넷플릭스 인생작 추천</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>넷플릭스 인생작 추천 TOP 6</title>
   <style>
-    body { font-family: 'Malgun Gothic', sans-serif; background: #141414; color: white; text-align: center; padding: 40px; }
-    h1 { color: #E50914; }
-    .card { background: #222; max-width: 500px; margin: 20px auto; padding: 20px; border-radius: 10px; }
-    a { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #E50914; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+      background: #141414;
+      color: #ffffff;
+      padding: 40px 20px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 35px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .back-btn {
+      color: #b3b3b3;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.95rem;
+      padding: 8px 16px;
+      border: 1px solid #333;
+      border-radius: 6px;
+      transition: 0.2s;
+    }
+    .back-btn:hover { color: #fff; border-color: #fff; }
+    h1 { color: #E50914; font-size: 2.2rem; font-weight: 900; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: #1f1f1f;
+      border: 1px solid #2e2e2e;
+      border-top: 4px solid #E50914;
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6);
+      border-color: #444;
+    }
+    .tag {
+      display: inline-block;
+      background: #2c2c2c;
+      color: #ff5c66;
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+    .card h2 { font-size: 1.4rem; margin-bottom: 10px; }
+    .card p { color: #b8b8b8; font-size: 0.95rem; line-height: 1.55; margin-bottom: 20px; }
+    .watch-btn {
+      display: block;
+      text-align: center;
+      background: #E50914;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 11px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      transition: background 0.2s;
+    }
+    .watch-btn:hover { background: #f6121d; }
   </style>
 </head>
 <body>
-  <h1>넷플릭스 추천작</h1>
-  <div class="card">
-    <h2>더 글로리</h2>
-    <p>치밀한 복수극과 몰입감 넘치는 연출이 돋보이는 넷플릭스 대표 시리즈</p>
+  <div class="container">
+    <div class="top-bar">
+      <h1>NETFLIX 추천 명작 TOP 6</h1>
+      <a href="index.html" class="back-btn">← 메인으로 돌아가기</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="tag">스릴러 · 복수극</span>
+          <h2>더 글로리</h2>
+          <p>유년 시절 폭력으로 영혼까지 부서진 한 여자가 온 생을 걸어 치밀하게 준비한 처절한 복수극.</p>
+        </div>
+        <a href="https://www.netflix.com/search?q=%EB%8D%94%20%EA%B8%80%EB%A1%9C%EB%A6%AC" target="_blank" class="watch-btn">▶ 넷플릭스에서 바로 보기</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">SF · 미스터리</span>
+          <h2>기묘한 이야기</h2>
+          <p>80년대 레트로 감성과 초자연적 미스터리, 탄탄한 캐릭터 서사가 결합된 넷플릭스 대표 글로벌 히트작.</p>
+        </div>
+        <a href="https://www.netflix.com/search?q=%EA%B8%B0%EB%AC%98%ED%95%9C%20%EC%9D%B4%EC%95%BC%EA%B8%B0" target="_blank" class="watch-btn">▶ 넷플릭스에서 바로 보기</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">서바이벌 · 드라마</span>
+          <h2>오징어 게임</h2>
+          <p>456억 원의 상금이 걸린 의문의 서바이벌에 참가한 사람들이 목숨을 걸고 극한의 게임에 도전하는 이야기.</p>
+        </div>
+        <a href="https://www.netflix.com/search?q=%EC%98%A4%EC%A7%95%EC%96%B4%20%EA%B2%8C%EC%9E%84" target="_blank" class="watch-btn">▶ 넷플릭스에서 바로 보기</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">범죄 · 액션</span>
+          <h2>종이의 집</h2>
+          <p>천재 교수와 8명의 범죄 전문가들이 스페인 조폐국을 점거하며 벌이는 치밀한 두뇌 싸움과 인질극.</p>
+        </div>
+        <a href="https://www.netflix.com/search?q=%EC%A2%85%EC%9D%B4%EC%9D%98%20%EC%A7%91" target="_blank" class="watch-btn">▶ 넷플릭스에서 바로 보기</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">예능 · 서바이벌</span>
+          <h2>흑백요리사: 요리 계급 전쟁</h2>
+          <p>재야의 고수 '흑수저' 셰프들이 대한민국 최고의 스타 셰프 '백수저'들에게 도전장을 내민 압도적 스케일의 요리 서바이벌.</p>
+        </div>
+        <a href="https://www.netflix.com/search?q=%ED%9D%91%EB%B0%B1%EC%9A%94%EB%A6%AC%EC%82%AC" target="_blank" class="watch-btn">▶ 넷플릭스에서 바로 보기</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">크리처 · 액션</span>
+          <h2>스위트홈</h2>
+          <p>은둔형 외톨이 고등학생이 가족을 잃고 이사 간 아파트에서 겪는 기괴하고도 충격적인 생존 사투.</p>
+        </div>
+        <a href="https://www.netflix.com/search?q=%EC%8A%A4%EC%9C%84%ED%8A%B8%ED%99%88" target="_blank" class="watch-btn">▶ 넷플릭스에서 바로 보기</a>
+      </div>
+    </div>
   </div>
-  <div class="card">
-    <h2>기묘한 이야기</h2>
-    <p>80년대 레트로 감성과 미스터리 스릴러가 결합된 글로벌 히트작</p>
-  </div>
-  <a href="index.html">메인으로 돌아가기</a>
 </body>
 </html>
