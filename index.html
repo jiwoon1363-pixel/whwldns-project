@@ -109,4 +109,96 @@
       border-radius: 10px;
       display: none;
     }
-    .res-tag { font-size: 0.8rem; color: #ff5c66; font-
+    .res-tag { font-size: 0.8rem; color: #ff5c66; font-weight: bold; }
+    .res-title { font-size: 1.4rem; font-weight: 900; margin: 6px 0; color: #fff; }
+    .res-desc { font-size: 0.9rem; color: #bbb; margin-bottom: 12px; }
+    .res-link {
+      display: inline-block;
+      padding: 8px 18px;
+      background: #2c2c2c;
+      color: #F5C518;
+      border: 1px solid #F5C518;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: bold;
+    }
+    .res-link:hover { background: #F5C518; color: #141414; }
+    .status-bar {
+      color: #999;
+      font-size: 0.9rem;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 10px 20px;
+      border-radius: 20px;
+    }
+    .status-bar strong { color: #ff4d57; }
+  </style>
+</head>
+<body>
+  <div class="badge">NOW STREAMING · TEAM CURATION</div>
+  <h1>우리 조만의 <span>OTT & 인생작</span> 추천</h1>
+  <p class="subtitle">팀원 3명이 직접 밤새워 정주행하고 엄선한 명작 컬렉션</p>
+
+  <div class="menu">
+    <a href="netflix.html" class="btn btn-netflix">▶ 넷플릭스 추천 TOP 6</a>
+    <a href="movie.html" class="btn btn-movie">★ 인생 영화 추천 TOP 7</a>
+  </div>
+
+  <div class="roulette-box">
+    <h2>🎲 오늘 뭐 보지? AI 랜덤 추천 룰렛</h2>
+    <p>고민될 땐 버튼 한 번으로 우리 조 엄선작 13편 중 오늘의 인생작을 뽑아보세요!</p>
+    <button class="btn btn-random" onclick="spinRoulette()">오늘의 추천작 뽑기</button>
+    <div id="roulette-result">
+      <div class="res-tag" id="res-cat"></div>
+      <div class="res-title" id="res-name"></div>
+      <div class="res-desc" id="res-info"></div>
+      <a href="#" target="_blank" class="res-link" id="res-url">바로 확인하러 가기 →</a>
+    </div>
+  </div>
+
+  <div class="status-bar">
+    현재 내가 찜한 작품: <strong id="fav-count">0</strong>편 (각 페이지에서 ♥ 버튼으로 찜할 수 있습니다)
+  </div>
+
+  <script>
+    const picks = [
+      { cat: "NETFLIX · 스릴러/복수극", name: "더 글로리", info: "온 생을 걸어 치밀하게 준비한 처절한 복수극", url: "https://www.netflix.com/search?q=%EB%8D%94%20%EA%B8%80%EB%A1%9C%EB%A6%AC" },
+      { cat: "NETFLIX · SF/미스터리", name: "기묘한 이야기", info: "80년대 레트로 감성과 초자연적 미스터리의 결합", url: "https://www.netflix.com/search?q=%EA%B8%B0%EB%AC%98%ED%95%9C%20%EC%9D%B4%EC%95%BC%EA%B8%B0" },
+      { cat: "NETFLIX · 서바이벌", name: "오징어 게임", info: "456억 원의 상금을 건 극한의 서바이벌 게임", url: "https://www.netflix.com/search?q=%EC%98%A4%EC%A7%95%EC%96%B4%20%EA%B2%8C%EC%9E%84" },
+      { cat: "NETFLIX · 범죄/액션", name: "종이의 집", info: "천재 교수와 8명의 범죄 전문가들의 스페인 조폐국 점거극", url: "https://www.netflix.com/search?q=%EC%A2%85%EC%9D%B4%EC%9D%98%20%EC%A7%91" },
+      { cat: "NETFLIX · 요리 서바이벌", name: "흑백요리사: 요리 계급 전쟁", info: "흑수저와 백수저 셰프들의 압도적 스케일 요리 대결", url: "https://www.netflix.com/search?q=%ED%9D%91%EB%B0%B1%EC%9A%94%EB%A6%AC%EC%82%AC" },
+      { cat: "NETFLIX · 크리처/액션", name: "스위트홈", info: "고립된 아파트에서 벌어지는 기괴하고 충격적인 생존 사투", url: "https://www.netflix.com/search?q=%EC%8A%A4%EC%9C%84%ED%8A%B8%ED%99%88" },
+      { cat: "인생 영화 · ★ 9.1", name: "인터스텔라", info: "인류의 희망을 찾아 우주로 떠난 탐사대의 압도적 SF 명작", url: "https://www.imdb.com/title/tt0816692/" },
+      { cat: "인생 영화 · ★ 9.3", name: "범죄도시 시리즈", info: "마석도 형사의 통쾌한 원펀치 액션과 유머", url: "https://search.naver.com/search.naver?query=%EC%98%81%ED%99%94+%EB%B2%94%EC%A3%84%EB%8F%84%EC%8B%9C+%ED%8F%89%EC%A0%90" },
+      { cat: "인생 영화 · ★ 9.2", name: "어바웃 타임", info: "평범한 하루의 소중함을 깨닫게 해주는 따뜻한 인생 로맨스", url: "https://www.imdb.com/title/tt2194499/" },
+      { cat: "인생 영화 · ★ 9.0", name: "기생충", info: "두 가족의 만남으로 시작되는 예측 불허의 블랙 코미디 걸작", url: "https://www.imdb.com/title/tt6751668/" },
+      { cat: "인생 영화 · ★ 8.9", name: "인셉션", info: "꿈속에서 생각을 훔치고 심는 치밀한 설계의 SF 액션", url: "https://www.imdb.com/title/tt1375666/" },
+      { cat: "인생 영화 · ★ 9.4", name: "쇼생크 탈출", info: "희망을 잃지 않고 자유를 향해 나아가는 시대를 초월한 감동", url: "https://www.imdb.com/title/tt0111161/" },
+      { cat: "인생 영화 · ★ 9.5", name: "서울의 봄", info: "1979년 12월 12일 수도 서울 일촉즉발의 9시간", url: "https://search.naver.com/search.naver?query=%EC%98%81%ED%99%94+%EC%84%9C%EC%9A%B8%EC%9D%98+%EB%B4%84+%ED%8F%89%EC%A0%90" }
+    ];
+
+    function spinRoulette() {
+      const box = document.getElementById('roulette-result');
+      const nameEl = document.getElementById('res-name');
+      box.style.display = 'block';
+      let count = 0;
+      const timer = setInterval(() => {
+        const temp = picks[Math.floor(Math.random() * picks.length)];
+        nameEl.textContent = "🎰 " + temp.name + "...";
+        count++;
+        if (count > 10) {
+          clearInterval(timer);
+          const chosen = picks[Math.floor(Math.random() * picks.length)];
+          document.getElementById('res-cat').textContent = chosen.cat;
+          nameEl.textContent = "🎉 " + chosen.name;
+          document.getElementById('res-info').textContent = chosen.info;
+          document.getElementById('res-url').href = chosen.url;
+        }
+      }, 60);
+    }
+
+    const savedFavs = JSON.parse(localStorage.getItem('ott_favs') || '[]');
+    document.getElementById('fav-count').textContent = savedFavs.length;
+  </script>
+</body>
+</html>
