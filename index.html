@@ -40,25 +40,27 @@
     .subtitle {
       color: #b3b3b3;
       font-size: 1.1rem;
-      margin-bottom: 40px;
+      margin-bottom: 35px;
     }
     .menu {
       display: flex;
-      gap: 20px;
+      gap: 16px;
       flex-wrap: wrap;
       justify-content: center;
-      margin-bottom: 50px;
+      margin-bottom: 35px;
     }
     .btn {
-      padding: 18px 34px;
-      font-size: 1.1rem;
+      padding: 16px 30px;
+      font-size: 1.05rem;
       font-weight: bold;
       text-decoration: none;
       border-radius: 8px;
       transition: all 0.25s ease;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      cursor: pointer;
+      border: none;
     }
     .btn-netflix {
       background: #E50914;
@@ -67,8 +69,7 @@
     }
     .btn-netflix:hover {
       background: #f6121d;
-      transform: translateY(-4px);
-      box-shadow: 0 10px 25px rgba(229, 9, 20, 0.6);
+      transform: translateY(-3px);
     }
     .btn-movie {
       background: #F5C518;
@@ -77,43 +78,35 @@
     }
     .btn-movie:hover {
       background: #ffda47;
-      transform: translateY(-4px);
-      box-shadow: 0 10px 25px rgba(245, 197, 24, 0.5);
+      transform: translateY(-3px);
     }
-    .info-box {
-      background: rgba(34, 34, 34, 0.85);
-      border: 1px solid #333;
+    .roulette-box {
+      background: rgba(28, 28, 28, 0.92);
+      border: 1px solid #383838;
       max-width: 650px;
       width: 100%;
       padding: 28px;
       border-radius: 14px;
-      backdrop-filter: blur(8px);
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     }
-    .info-box h2 {
-      font-size: 1.25rem;
-      margin-bottom: 10px;
-      color: #ffffff;
+    .roulette-box h2 { font-size: 1.3rem; margin-bottom: 8px; color: #F5C518; }
+    .roulette-box p { color: #a3a3a3; font-size: 0.92rem; margin-bottom: 18px; }
+    .btn-random {
+      background: linear-gradient(135deg, #E50914, #b20710);
+      color: #fff;
+      padding: 13px 26px;
+      font-size: 1rem;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4);
     }
-    .info-box p {
-      color: #a3a3a3;
-      line-height: 1.6;
-      font-size: 0.95rem;
+    .btn-random:hover { transform: scale(1.04); }
+    #roulette-result {
+      margin-top: 20px;
+      padding: 18px;
+      background: #141414;
+      border: 1px dashed #555;
+      border-radius: 10px;
+      display: none;
     }
-  </style>
-</head>
-<body>
-  <div class="badge">NOW STREAMING · TEAM CURATION</div>
-  <h1>우리 조만의 <span>OTT & 인생작</span> 추천</h1>
-  <p class="subtitle">팀원 3명이 직접 밤새워 정주행하고 엄선한 명작 컬렉션</p>
-
-  <div class="menu">
-    <a href="netflix.html" class="btn btn-netflix">▶ 넷플릭스 추천 TOP 6</a>
-    <a href="movie.html" class="btn btn-movie">★ 인생 영화 추천 TOP 7</a>
-  </div>
-
-  <div class="info-box">
-    <h2>프로젝트 안내</h2>
-    <p>GitHub 협업을 통해 팀원 각자가 독립된 브랜치에서 제작하고 병합한 큐레이션 웹사이트입니다.<br>원하는 카테고리를 선택해 작품 소개와 공식 스트리밍·평점 링크를 바로 확인해 보세요.</p>
-  </div>
-</body>
-</html>
+    .res-tag { font-size: 0.8rem; color: #ff5c66; font-
