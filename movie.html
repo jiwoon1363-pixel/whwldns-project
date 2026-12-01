@@ -12,12 +12,12 @@
       color: #ffffff;
       padding: 40px 20px;
     }
-    .container { max-width: 960px; margin: 0 auto; }
+    .container { max-width: 1000px; margin: 0 auto; }
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 35px;
+      margin-bottom: 25px;
       flex-wrap: wrap;
       gap: 15px;
     }
@@ -33,9 +33,45 @@
     }
     .back-btn:hover { color: #fff; border-color: #fff; }
     h1 { color: #F5C518; font-size: 2.2rem; font-weight: 900; }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 30px;
+      background: #1c1c1c;
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid #2b2b2b;
+    }
+    .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      background: #2a2a2a;
+      color: #ccc;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.88rem;
+      transition: 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover { background: #F5C518; color: #141414; }
+    .search-input {
+      background: #141414;
+      border: 1px solid #444;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      width: 220px;
+      outline: none;
+    }
+    .search-input:focus { border-color: #F5C518; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 22px;
     }
     .card {
@@ -68,15 +104,33 @@
       padding: 4px 10px;
       border-radius: 4px;
     }
+    .right-meta { display: flex; align-items: center; gap: 8px; }
     .rating {
       color: #F5C518;
       font-weight: 900;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+    }
+    .fav-btn {
+      background: none;
+      border: 1px solid #444;
+      color: #aaa;
+      padding: 3px 9px;
+      border-radius: 15px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+    .fav-btn.liked {
+      background: rgba(245, 197, 24, 0.2);
+      border-color: #F5C518;
+      color: #F5C518;
     }
     .card h2 { font-size: 1.35rem; margin-bottom: 10px; }
-    .card p { color: #b8b8b8; font-size: 0.95rem; line-height: 1.55; margin-bottom: 20px; }
+    .card p { color: #b8b8b8; font-size: 0.94rem; line-height: 1.55; margin-bottom: 20px; }
+    .btn-group { display: flex; gap: 8px; }
     .rating-btn {
-      display: block;
+      flex: 1;
       text-align: center;
       background: #2c2c2c;
       border: 1px solid #F5C518;
@@ -85,13 +139,23 @@
       font-weight: bold;
       padding: 10px;
       border-radius: 6px;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       transition: all 0.2s;
     }
-    .rating-btn:hover {
-      background: #F5C518;
-      color: #141414;
+    .rating-btn:hover { background: #F5C518; color: #141414; }
+    .trailer-btn {
+      text-align: center;
+      background: #2c2c2c;
+      color: #e5e5e5;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      border: 1px solid #444;
+      transition: 0.2s;
     }
+    .trailer-btn:hover { background: #3d3d3d; color: #fff; }
   </style>
 </head>
 <body>
@@ -101,91 +165,186 @@
       <a href="index.html" class="back-btn">← 메인으로 돌아가기</a>
     </div>
 
+    <div class="controls">
+      <div class="filter-group">
+        <button class="filter-btn active" onclick="filterCards('all', this)">전체 (7)</button>
+        <button class="filter-btn" onclick="filterCards('sf', this)">SF · 판타지</button>
+        <button class="filter-btn" onclick="filterCards('action', this)">범죄 · 액션</button>
+        <button class="filter-btn" onclick="filterCards('drama', this)">드라마 · 감동</button>
+      </div>
+      <input type="text" class="search-input" id="searchInput" placeholder="영화 제목 검색..." onkeyup="searchCards()">
+    </div>
+
     <div class="grid">
-      <div class="card">
+      <div class="card" data-cat="sf" data-title="인터스텔라">
         <div>
           <div class="meta">
             <span class="genre">SF · 드라마</span>
-            <span class="rating">★ 9.1 / 10</span>
+            <div class="right-meta">
+              <span class="rating">★ 9.1</span>
+              <button class="fav-btn" onclick="toggleFav('인터스텔라', this)">♡ 찜</button>
+            </div>
           </div>
           <h2>1. 인터스텔라</h2>
           <p>인류의 희망을 찾아 우주로 떠난 탐사대의 여정. 압도적인 영상미와 한스 짐머의 음악이 소름 돋는 우주 SF 명작.</p>
         </div>
-        <a href="https://www.imdb.com/title/tt0816692/" target="_blank" class="rating-btn">★ IMDb 평점 및 상세정보 보기</a>
+        <div class="btn-group">
+          <a href="https://www.imdb.com/title/tt0816692/" target="_blank" class="rating-btn">★ IMDb 평점 보기</a>
+          <a href="https://www.youtube.com/results?search_query=%EC%9D%B8%ED%84%B0%EC%8A%A4%ED%85%94%EB%9D%BC+%EA%B3%B5%EC%8B%9D+%EC%98%88%EA%B3%A0%ED%8E%B8" target="_blank" class="trailer-btn">🎬 예고편</a>
+        </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-cat="action" data-title="범죄도시 시리즈">
         <div>
           <div class="meta">
             <span class="genre">범죄 · 액션</span>
-            <span class="rating">★ 9.3 / 10</span>
+            <div class="right-meta">
+              <span class="rating">★ 9.3</span>
+              <button class="fav-btn" onclick="toggleFav('범죄도시 시리즈', this)">♡ 찜</button>
+            </div>
           </div>
           <h2>2. 범죄도시 시리즈</h2>
           <p>마석도 형사의 통쾌한 원펀치 액션과 타격감 넘치는 유머가 살아있는 대한민국 대표 오락 액션 영화.</p>
         </div>
-        <a href="https://search.naver.com/search.naver?query=%EC%98%81%ED%99%94+%EB%B2%94%EC%A3%84%EB%8F%84%EC%8B%9C+%ED%8F%89%EC%A0%90" target="_blank" class="rating-btn">★ 네이버 영화 평점·리뷰 보기</a>
+        <div class="btn-group">
+          <a href="https://search.naver.com/search.naver?query=%EC%98%81%ED%99%94+%EB%B2%94%EC%A3%84%EB%8F%84%EC%8B%9C+%ED%8F%89%EC%A0%90" target="_blank" class="rating-btn">★ 네이버 평점 보기</a>
+          <a href="https://www.youtube.com/results?search_query=%EB%B2%94%EC%A3%84%EB%8F%84%EC%8B%9C+%EA%B3%B5%EC%8B%9D+%EC%98%88%EA%B3%A0%ED%8E%B8" target="_blank" class="trailer-btn">🎬 예고편</a>
+        </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-cat="sf" data-title="어바웃 타임">
         <div>
           <div class="meta">
             <span class="genre">로맨스 · 판타지</span>
-            <span class="rating">★ 9.2 / 10</span>
+            <div class="right-meta">
+              <span class="rating">★ 9.2</span>
+              <button class="fav-btn" onclick="toggleFav('어바웃 타임', this)">♡ 찜</button>
+            </div>
           </div>
           <h2>3. 어바웃 타임</h2>
           <p>시간을 되돌릴 수 있는 능력을 가진 남자가 진정한 사랑과 평범한 하루의 소중함을 깨닫는 따뜻한 인생 로맨스.</p>
         </div>
-        <a href="https://www.imdb.com/title/tt2194499/" target="_blank" class="rating-btn">★ IMDb 평점 및 상세정보 보기</a>
+        <div class="btn-group">
+          <a href="https://www.imdb.com/title/tt2194499/" target="_blank" class="rating-btn">★ IMDb 평점 보기</a>
+          <a href="https://www.youtube.com/results?search_query=%EC%96%B4%EB%B0%94%EC%9B%83+%ED%83%80%EC%9E%84+%EA%B3%B5%EC%8B%9D+%EC%98%88%EA%B3%A0%ED%8E%B8" target="_blank" class="trailer-btn">🎬 예고편</a>
+        </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-cat="drama" data-title="기생충">
         <div>
           <div class="meta">
             <span class="genre">드라마 · 스릴러</span>
-            <span class="rating">★ 9.0 / 10</span>
+            <div class="right-meta">
+              <span class="rating">★ 9.0</span>
+              <button class="fav-btn" onclick="toggleFav('기생충', this)">♡ 찜</button>
+            </div>
           </div>
           <h2>4. 기생충</h2>
           <p>전원 백수인 기택네 가족이 박 사장네에 발을 들이면서 시작되는 예측 불허의 블랙 코미디 가족 희비극.</p>
         </div>
-        <a href="https://www.imdb.com/title/tt6751668/" target="_blank" class="rating-btn">★ IMDb 평점 및 상세정보 보기</a>
+        <div class="btn-group">
+          <a href="https://www.imdb.com/title/tt6751668/" target="_blank" class="rating-btn">★ IMDb 평점 보기</a>
+          <a href="https://www.youtube.com/results?search_query=%EA%B8%B0%EC%83%9D%EC%B6%A9+%EA%B3%B5%EC%8B%9D+%EC%98%88%EA%B3%A0%ED%8E%B8" target="_blank" class="trailer-btn">🎬 예고편</a>
+        </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-cat="sf" data-title="인셉션">
         <div>
           <div class="meta">
             <span class="genre">SF · 액션</span>
-            <span class="rating">★ 8.9 / 10</span>
+            <div class="right-meta">
+              <span class="rating">★ 8.9</span>
+              <button class="fav-btn" onclick="toggleFav('인셉션', this)">♡ 찜</button>
+            </div>
           </div>
           <h2>5. 인셉션</h2>
           <p>타인의 꿈속에 들어가 생각을 훔치고 심는 특수 보안요원들의 치밀한 설계와 결말의 여운이 남는 걸작.</p>
         </div>
-        <a href="https://www.imdb.com/title/tt1375666/" target="_blank" class="rating-btn">★ IMDb 평점 및 상세정보 보기</a>
+        <div class="btn-group">
+          <a href="https://www.imdb.com/title/tt1375666/" target="_blank" class="rating-btn">★ IMDb 평점 보기</a>
+          <a href="https://www.youtube.com/results?search_query=%EC%9D%B8%EC%85%89%EC%85%98+%EA%B3%B5%EC%8B%9D+%EC%98%88%EA%B3%A0%ED%8E%B8" target="_blank" class="trailer-btn">🎬 예고편</a>
+        </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-cat="drama" data-title="쇼생크 탈출">
         <div>
           <div class="meta">
             <span class="genre">드라마 · 힐링</span>
-            <span class="rating">★ 9.4 / 10</span>
+            <div class="right-meta">
+              <span class="rating">★ 9.4</span>
+              <button class="fav-btn" onclick="toggleFav('쇼생크 탈출', this)">♡ 찜</button>
+            </div>
           </div>
           <h2>6. 쇼생크 탈출</h2>
           <p>누명을 쓰고 수감된 은행 부지점장이 희망을 잃지 않고 자유를 향해 나아가는 시대를 초월한 감동 드라마.</p>
         </div>
-        <a href="https://www.imdb.com/title/tt0111161/" target="_blank" class="rating-btn">★ IMDb 평점 및 상세정보 보기</a>
+        <div class="btn-group">
+          <a href="https://www.imdb.com/title/tt0111161/" target="_blank" class="rating-btn">★ IMDb 평점 보기</a>
+          <a href="https://www.youtube.com/results?search_query=%EC%87%BC%EC%83%9D%ED%81%AC+%ED%83%88%EC%B6%9C+%EA%B3%B5%EC%8B%9D+%EC%98%88%EA%B3%A0%ED%8E%B8" target="_blank" class="trailer-btn">🎬 예고편</a>
+        </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-cat="drama" data-title="서울의 봄">
         <div>
           <div class="meta">
             <span class="genre">시대극 · 드라마</span>
-            <span class="rating">★ 9.5 / 10</span>
+            <div class="right-meta">
+              <span class="rating">★ 9.5</span>
+              <button class="fav-btn" onclick="toggleFav('서울의 봄', this)">♡ 찜</button>
+            </div>
           </div>
           <h2>7. 서울의 봄</h2>
           <p>1979년 12월 12일 수도 서울에서 일어난 신군부 세력의 반란을 막기 위한 일촉즉발의 9시간을 그린 웰메이드 드라마.</p>
         </div>
-        <a href="https://search.naver.com/search.naver?query=%EC%98%81%ED%99%94+%EC%84%9C%EC%9A%B8%EC%9D%98+%EB%B4%84+%ED%8F%89%EC%A0%90" target="_blank" class="rating-btn">★ 네이버 영화 평점·리뷰 보기</a>
+        <div class="btn-group">
+          <a href="https://search.naver.com/search.naver?query=%EC%98%81%ED%99%94+%EC%84%9C%EC%9A%B8%EC%9D%98+%EB%B4%84+%ED%8F%89%EC%A0%90" target="_blank" class="rating-btn">★ 네이버 평점 보기</a>
+          <a href="https://www.youtube.com/results?search_query=%EC%84%9C%EC%9A%B8%EC%9D%98+%EB%B4%84+%EA%B3%B5%EC%8B%9D+%EC%98%88%EA%B3%A0%ED%8E%B8" target="_blank" class="trailer-btn">🎬 예고편</a>
+        </div>
       </div>
     </div>
   </div>
+
+  <script>
+    function filterCards(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+      });
+    }
+
+    function searchCards() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      document.querySelectorAll('.card').forEach(card => {
+        card.style.display = card.dataset.title.toLowerCase().includes(q) ? 'flex' : 'none';
+      });
+    }
+
+    function toggleFav(title, btn) {
+      let favs = JSON.parse(localStorage.getItem('ott_favs') || '[]');
+      if (favs.includes(title)) {
+        favs = favs.filter(item => item !== title);
+        btn.classList.remove('liked');
+        btn.textContent = '♡ 찜';
+      } else {
+        favs.push(title);
+        btn.classList.add('liked');
+        btn.textContent = '♥ 찜완료';
+      }
+      localStorage.setItem('ott_favs', JSON.stringify(favs));
+    }
+
+    window.onload = () => {
+      const favs = JSON.parse(localStorage.getItem('ott_favs') || '[]');
+      document.querySelectorAll('.card').forEach(card => {
+        const title = card.dataset.title;
+        if (favs.includes(title)) {
+          const btn = card.querySelector('.fav-btn');
+          btn.classList.add('liked');
+          btn.textContent = '♥ 찜완료';
+        }
+      });
+    };
+  </script>
 </body>
 </html>
