@@ -18,3 +18,8 @@
 - `index.html`: 메인 허브 페이지, AI 랜덤 추천 룰렛, 전체 찜 개수 현황판
 - `netflix.html`: 넷플릭스 추천 TOP 6 페이지 (장르 필터, 검색, 찜하기, 넷플릭스/예고편 링크)
 - `movie.html`: 인생 영화 추천 TOP 7 페이지 (평점 배지, 필터, 검색, 찜하기, 평점/예고편 링크)
+
+## 🛠 기술 스택 및 오픈소스 출처
+- **Frontend:** HTML5, CSS3 (Grid / Flexbox), Vanilla JavaScript
+- **Collaboration & Deploy:** Git, GitHub Issues & Projects, Pull Request, GitHub Pages
+- **오픈소스 및 레퍼런스:** Pretendard 웹폰트, MDN Web Docs
