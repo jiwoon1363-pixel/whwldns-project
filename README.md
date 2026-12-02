@@ -23,3 +23,8 @@
 - **Frontend:** HTML5, CSS3 (Grid / Flexbox), Vanilla JavaScript
 - **Collaboration & Deploy:** Git, GitHub Issues & Projects, Pull Request, GitHub Pages
 - **오픈소스 및 레퍼런스:** Pretendard 웹폰트, MDN Web Docs
+
+  ## 👥 팀원 및 역할 분담
+- **팀장 조지운 (`jiwoon1363-pixel`):** 메인·AI 룰렛 구현, PR·충돌 해결 총괄, GitHub Pages 배포 (40%)
+- **팀원 박무성 (`mooseong-123`):** 인생 영화 TOP 7 페이지 제작, 평점 링크 연동 및 회의록 작성 (30%)
+- **팀원 강시현 (`lover07166-debug`):** 넷플릭스 TOP 6 페이지 제작, 문서화 및 발표 자료 정리 (30%)
